@@ -5,6 +5,7 @@ export INPUT_PATH="<PATH>/day1-advent-of-code/input.txt"
 ```
 2. Start Vim in that shell
 ```bash
+vim
 ```
 
 
