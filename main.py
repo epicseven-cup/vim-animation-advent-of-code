@@ -40,6 +40,7 @@ def make_lock():
 
 def day_one_part_one():
     input_path = os.getenv("INPUT_PATH", None)
+    # input_path = "input.txt"
     if input_path == None:
         raise RuntimeError("INPUT_PATH ENV is not set, please read README.md")
     m = vim.vars["lock_map"]
@@ -53,7 +54,9 @@ def day_one_part_one():
             if line.startswith("R"):
                 current = (current + int(line[1:])) % 100
             else:
-                current = abs(current - int(line[1:])) % 100
+                current = (current - int(line[1:])) % 100
+
+            print(old_current, current)
 
             while old_current != current:
                 row, col = m[str(old_current)]
@@ -69,10 +72,11 @@ def day_one_part_one():
                 else:
                     old_current -= 1
                 time.sleep(0.05)
+
             if current == 0:
                 pass_through = pass_through + 1
     file.close()
-    vim.current.buffer[:] = pass_through
+    vim.current.buffer[:] = ["Answer", str(pass_through)]
     return
 
 
