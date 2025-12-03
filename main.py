@@ -68,9 +68,9 @@ def day_one_part_one():
                     old_current += 1
                 else:
                     old_current -= 1
-                if old_current == 0:
-                    pass_through = pass_through + 1
                 time.sleep(0.05)
+            if current == 0:
+                pass_through = pass_through + 1
     file.close()
     vim.current.buffer[:] = pass_through
     return
